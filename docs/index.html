@@ -19,7 +19,8 @@
 </script>
 <style>
   :root{--ink:#111;--paper:#fff;--muted:#555;--accent:#0a7d42}
-  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#f6f6f3}
+  @font-face{font-family:"Modam";src:url("fonts/Modam-Bold.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+  *{box-sizing:border-box} body{margin:0;font-family:"Modam",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#f6f6f3}
   header,main,footer{max-width:880px;margin:0 auto;padding:24px 20px}
   .brand{font-weight:800;letter-spacing:.02em} .brand span{color:var(--accent)}
   h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:18px 0 10px}
@@ -75,7 +76,7 @@
 
   <section>
     <h2 class="sec">Use it from your terminal</h2>
-    <pre>pipx install contextfacts
+    <pre>pipx install git+https://github.com/Vesperloom/contextfacts.git
 contextfacts label tools.json
 contextfacts compare light.json heavy.json
 contextfacts label tools.json --format svg -o label.svg</pre>
