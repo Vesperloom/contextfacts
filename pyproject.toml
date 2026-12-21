@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "contextfacts"
+version = "0.1.0"
+description = "Nutrition-Facts-style labels for MCP servers, agent skills and prompts: estimated tokens per session, ingredients, and capability warnings."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Arian Pirehadi" }]
+keywords = ["mcp", "ai-agents", "context-window", "token-usage", "claude-code", "cursor", "developer-tools"]
+dependencies = []
+
+[project.scripts]
+contextfacts = "contextfacts.cli:main"
+
+[project.urls]
+Homepage = "https://vesperloom.github.io/contextfacts/"
+Repository = "https://github.com/Vesperloom/contextfacts"
+
+[tool.setuptools]
+packages = ["contextfacts"]

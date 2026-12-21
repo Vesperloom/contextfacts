@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="604" viewBox="0 0 380 604" font-family="Arial, Helvetica, sans-serif">
+<rect x="1" y="1" width="378" height="602" fill="#ffffff" stroke="#111" stroke-width="2"/>
+<text x="16" y="38" font-size="30" font-weight="900" fill="#111">Context Facts</text>
+<text x="16" y="60" font-size="15" fill="#111">heavy-server-tools</text>
+<rect x="16" y="70" width="348" height="10" fill="#111"/>
+<text x="16" y="100" font-size="14" fill="#111">Serving size: 1 session</text>
+<text x="16" y="126" font-size="14" fill="#111">Tokens per serving (est.)</text>
+<text x="364" y="126" font-size="22" font-weight="900" text-anchor="end" fill="#111">6,495</text>
+<rect x="16" y="136" width="348" height="5" fill="#111"/>
+<text x="16" y="160" font-size="14" fill="#111">% of 200,000 context</text>
+<text x="364" y="160" font-size="14" font-weight="700" text-anchor="end" fill="#111">3.25%</text>
+<text x="16" y="182" font-size="14" fill="#111">Grade</text>
+<text x="364" y="182" font-size="14" font-weight="700" text-anchor="end" fill="#111">C · heavy</text>
+<rect x="16" y="192" width="348" height="2" fill="#111"/>
+<text x="16" y="216" font-size="13" fill="#111">mark_notification_read</text>
+<text x="364" y="216" font-size="13" text-anchor="end" fill="#111">357</text>
+<text x="16" y="238" font-size="13" fill="#111">search_issues</text>
+<text x="364" y="238" font-size="13" text-anchor="end" fill="#111">355</text>
+<text x="16" y="260" font-size="13" fill="#111">delete_issue_comment</text>
+<text x="364" y="260" font-size="13" text-anchor="end" fill="#111">355</text>
+<text x="16" y="282" font-size="13" fill="#111">merge_pull_request</text>
+<text x="364" y="282" font-size="13" text-anchor="end" fill="#111">354</text>
+<text x="16" y="304" font-size="13" fill="#111">add_issue_comment</text>
+<text x="364" y="304" font-size="13" text-anchor="end" fill="#111">348</text>
+<text x="16" y="326" font-size="13" fill="#111">list_commits</text>
+<text x="364" y="326" font-size="13" text-anchor="end" fill="#111">339</text>
+<text x="16" y="348" font-size="13" fill="#111">search_users</text>
+<text x="364" y="348" font-size="13" text-anchor="end" fill="#111">339</text>
+<text x="16" y="370" font-size="13" fill="#111">delete_file</text>
+<text x="364" y="370" font-size="13" text-anchor="end" fill="#111">332</text>
+<text x="16" y="392" font-size="13" fill="#111">create_pull_request</text>
+<text x="364" y="392" font-size="13" text-anchor="end" fill="#111">243</text>
+<text x="16" y="414" font-size="13" fill="#111">create_or_update_file</text>
+<text x="364" y="414" font-size="13" text-anchor="end" fill="#111">243</text>
+<text x="16" y="436" font-size="13" fill="#111">list_pull_requests</text>
+<text x="364" y="436" font-size="13" text-anchor="end" fill="#111">240</text>
+<text x="16" y="458" font-size="13" fill="#111">get_file_contents</text>
+<text x="364" y="458" font-size="13" text-anchor="end" fill="#111">239</text>
+<text x="16" y="480" font-size="13" fill="#111">search_repositories</text>
+<text x="364" y="480" font-size="13" text-anchor="end" fill="#111">239</text>
+<text x="16" y="502" font-size="13" fill="#111">create_repository</text>
+<text x="364" y="502" font-size="13" text-anchor="end" fill="#111">237</text>
+<text x="16" y="524" font-size="13" fill="#555">… and 10 more</text>
+<rect x="16" y="538" width="348" height="5" fill="#111"/>
+<text x="16" y="562" font-size="12" fill="#111">Contains: deletes, network access, writes files, sends messages, rea</text>
+<text x="16" y="582" font-size="10" fill="#555">Estimated tokens (~4 chars/token) · contextfacts</text>
+</svg>

@@ -1,0 +1,50 @@
+{
+  "tools": [
+    {
+      "name": "get_time",
+      "description": "Get the current time in a timezone.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "timezone": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "timezone"
+        ]
+      }
+    },
+    {
+      "name": "convert_time",
+      "description": "Convert a time between two timezones.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "time": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "time",
+          "from",
+          "to"
+        ]
+      }
+    },
+    {
+      "name": "list_timezones",
+      "description": "List supported timezone names.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ]
+}

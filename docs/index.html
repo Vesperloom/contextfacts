@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ContextFacts — How many tokens does your MCP server eat? | ShipDrop</title>
+<meta name="description" content="Free tool: paste an MCP server's tools list, a skill, or any prompt and get a Nutrition-Facts-style label — tokens per session, ingredients, and what it can do to your machine. Runs 100% in your browser.">
+<meta name="keywords" content="MCP server token usage, how many tokens does an MCP server use, MCP context window, reduce Claude Code token usage, agent skill token cost, context window calculator, MCP tools list size">
+<link rel="canonical" href="https://vesperloom.github.io/contextfacts/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ContextFacts — Nutrition Facts for MCP servers">
+<meta property="og:description" content="Your MCP server eats thousands of tokens before you type a word. See exactly how many — free, in your browser, nothing uploaded.">
+<meta property="og:url" content="https://vesperloom.github.io/contextfacts/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ContextFacts — Nutrition Facts for MCP servers">
+<meta name="twitter:description" content="Paste a tools list, get a label: tokens per session, ingredients, allergens. Free and local.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ContextFacts","applicationCategory":"DeveloperApplication","operatingSystem":"Any (browser, Python CLI)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Nutrition-Facts-style labels for MCP servers, agent skills and prompts: estimated tokens per session, ingredient breakdown and capability warnings.","license":"https://opensource.org/licenses/MIT"}
+</script>
+<style>
+  :root{--ink:#111;--paper:#fff;--muted:#555;--accent:#0a7d42}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:#f6f6f3}
+  header,main,footer{max-width:880px;margin:0 auto;padding:24px 20px}
+  .brand{font-weight:800;letter-spacing:.02em} .brand span{color:var(--accent)}
+  h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:18px 0 10px}
+  .sub{font-size:18px;color:#333;max-width:640px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}}
+  textarea{width:100%;height:260px;padding:12px;border:2px solid var(--ink);border-radius:8px;font-family:ui-monospace,monospace;font-size:13px;background:var(--paper)}
+  button{background:var(--ink);color:#fff;border:0;border-radius:8px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer}
+  button.secondary{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .label{background:var(--paper);border:3px solid var(--ink);padding:16px;max-width:380px}
+  .label h2{margin:0;font-size:34px;font-weight:900}
+  .bar{height:12px;background:var(--ink);margin:8px 0}
+  .bar.thin{height:5px}.bar.hair{height:2px}
+  .line{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:15px}
+  .big{font-size:26px;font-weight:900}
+  .note{color:var(--muted);font-size:13px}
+  section{margin-top:44px} h2.sec{font-size:26px}
+  code{background:#ecece7;padding:2px 6px;border-radius:4px}
+  pre{background:#111;color:#f2f2f2;padding:16px;border-radius:8px;overflow:auto}
+  footer{color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">ShipDrop <span>· Day 1</span></div>
+  <h1>Your MCP server eats tokens before you type a word. See the label.</h1>
+  <p class="sub"><strong>ContextFacts</strong> turns an MCP server's tool list, an agent skill, or any prompt into a Nutrition-Facts-style label: tokens per session, the ingredients, and what it can do to your machine. Free, open source, and everything runs in your browser — nothing is uploaded.</p>
+</header>
+<main>
+  <div class="grid">
+    <div>
+      <label for="input"><strong>Paste a tools/list JSON, an MCP config, a SKILL.md, or any text</strong></label>
+      <textarea id="input" placeholder='{"tools":[{"name":"search","description":"Search the web","inputSchema":{"type":"object","properties":{"q":{"type":"string"}}}}]}'></textarea>
+      <div class="row">
+        <button id="make">Make my label</button>
+        <button class="secondary" id="sample-heavy">Try a heavy server</button>
+        <button class="secondary" id="sample-light">Try a light one</button>
+      </div>
+      <p class="note">Token counts are estimates (~4 characters per token). Your paste never leaves this page.</p>
+    </div>
+    <div id="out" aria-live="polite">
+      <div class="label"><h2>Context Facts</h2><div class="bar"></div>
+      <p>Your label will appear here.</p>
+      <p class="note">Serving size: 1 session. Regret: varies.</p></div>
+    </div>
+  </div>
+
+  <section>
+    <h2 class="sec">Why does this matter?</h2>
+    <p>Every MCP server you enable injects its full tool schemas into your AI agent's context window at the start of every session — whether you call those tools or not. A few heavy servers can quietly consume tens of thousands of tokens, leaving less room for your actual work and costing money on every turn. ContextFacts makes that invisible cost visible, in a format anyone can read in five seconds.</p>
+  </section>
+
+  <section>
+    <h2 class="sec">Use it from your terminal</h2>
+    <pre>pipx install contextfacts
+contextfacts label tools.json
+contextfacts compare light.json heavy.json
+contextfacts label tools.json --format svg -o label.svg</pre>
+    <p>Embed the SVG label in your MCP server's README so users know the serving size before they install. Source code is MIT-licensed on GitHub.</p>
+  </section>
+
+  <section>
+    <h2 class="sec">What the grade means</h2>
+    <p><strong>A</strong> under 1,000 tokens · <strong>B</strong> under 3,000 · <strong>C</strong> under 7,000 · <strong>D</strong> under 15,000 · <strong>E</strong> 15,000+ (context hog). “Contains” lists capabilities detected in tool names and descriptions — writes, deletes, shell commands, network, payments — like allergens on a food label.</p>
+  </section>
+</main>
+<footer>ShipDrop — one free open-source tool, built in public. ContextFacts is Day 1. MIT license. Token counts are estimates.</footer>
+
+<script>
+const ALLERGENS = {
+  "writes files": /\b(write|edit|save|upload|move|rename)\b/i,
+  "deletes": /\b(delete|remove|destroy|drop|purge|erase)\b/i,
+  "runs shell commands": /\b(shell|bash|terminal|command|exec|execute|subprocess|script)\b/i,
+  "network access": /\b(http|https|fetch|request|api|url|download|web)\b/i,
+  "sends messages": /\b(send|post|publish|email|message|notify|tweet)\b/i,
+  "payments": /\b(pay|payment|charge|checkout|invoice|billing|refund)\b/i,
+  "database": /\b(database|sql|postgres|mysql|sqlite|mongodb)\b/i,
+  "reads files": /\b(read|get|list|search)\w*\s+(\w+\s+){0,3}(file|files|directory|folder|contents)\b/i
+};
+const est = t => Math.ceil(t.length / 4);
+const fmt = n => n.toLocaleString("en-US");
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function grade(t){return t<1000?"A · light":t<3000?"B · reasonable":t<7000?"C · heavy":t<15000?"D · very heavy":"E · context hog"}
+function allergens(text){return Object.keys(ALLERGENS).filter(k=>ALLERGENS[k].test(text))}
+function makeLabel(name, ingredients){
+  const total = ingredients.reduce((s,i)=>s+i.tokens,0);
+  const contains = [...new Set(ingredients.flatMap(i=>i.allergens))];
+  const rows = ingredients.slice(0,14).map(i=>`<div class="line"><span>${esc(i.name.slice(0,36))}</span><span>${fmt(i.tokens)}</span></div>`).join("");
+  const extra = ingredients.length>14 ? `<div class="line"><span>… and ${ingredients.length-14} more</span></div>` : "";
+  document.getElementById("out").innerHTML = `<div class="label">
+    <h2>Context Facts</h2><div>${esc(name)}</div><div class="bar"></div>
+    <div class="line"><span>Serving size</span><span>1 session</span></div>
+    <div class="line"><span>Tokens per serving (est.)</span><span class="big">${fmt(total)}</span></div>
+    <div class="bar thin"></div>
+    <div class="line"><span>% of 200,000 context</span><strong>${(100*total/200000).toFixed(2)}%</strong></div>
+    <div class="line"><span>Grade</span><strong>${grade(total)}</strong></div>
+    <div class="bar hair"></div>${rows}${extra}
+    <div class="bar thin"></div>
+    <div>Contains: ${contains.length?esc(contains.join(", ")):"none detected"}</div>
+    <p class="note">Estimated tokens (~4 chars/token) · ShipDrop Day 1: ContextFacts</p></div>`;
+}
+function analyze(){
+  const raw = document.getElementById("input").value.trim();
+  if(!raw){alert("Paste something first — or try a sample.");return}
+  try{
+    const data = JSON.parse(raw);
+    const tools = Array.isArray(data)?data:(data.tools||(data.result&&data.result.tools));
+    if(tools){
+      const ings = tools.map(t=>({name:t.name||"unnamed-tool",tokens:est(JSON.stringify(t)),allergens:allergens((t.name||"")+" "+(t.description||""))})).sort((a,b)=>b.tokens-a.tokens);
+      makeLabel("your MCP server", ings); return;
+    }
+    if(data.mcpServers){
+      const ings = Object.entries(data.mcpServers).map(([n,c])=>({name:n,tokens:est(JSON.stringify(c)),allergens:allergens(JSON.stringify(c))}));
+      makeLabel("your MCP config (footprint only)", ings); return;
+    }
+  }catch(e){}
+  makeLabel("your text", [{name:"pasted text",tokens:est(raw),allergens:allergens(raw.slice(0,4000))}]);
+}
+function sample(nTools, heavy){
+  const verbs=["search","create","update","delete","list","get","send","run"];
+  const nouns=["issues","files","messages","records","reports","users","pages","jobs"];
+  const tools=[];
+  for(let i=0;i<nTools;i++){
+    const name=verbs[i%verbs.length]+"_"+nouns[i%nouns.length]+"_"+i;
+    const props={}; const np=heavy?8:2;
+    for(let j=0;j<np;j++) props["param_"+j]={type:"string",description:"Parameter "+j+" for "+name+". Accepts a string value; see the API docs for allowed formats and examples."};
+    tools.push({name,description:"Perform the "+name.replaceAll("_"," ")+" operation with filters, pagination and sorting options.",inputSchema:{type:"object",properties:props,required:["param_0"]}});
+  }
+  document.getElementById("input").value=JSON.stringify({tools},null,2);
+  analyze();
+}
+document.getElementById("make").onclick=analyze;
+document.getElementById("sample-heavy").onclick=()=>sample(24,true);
+document.getElementById("sample-light").onclick=()=>sample(3,false);
+sample(24,true);
+</script>
+</body>
+</html>
