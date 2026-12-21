@@ -32,7 +32,7 @@ makes that invisible cost visible as a label anyone can read in five seconds:
 ## Quickstart (30 seconds)
 
 ```bash
-pipx install contextfacts        # or: pip install contextfacts
+pipx install git+https://github.com/Vesperloom/contextfacts.git
 contextfacts label tools.json    # a tools/list dump from any MCP server
 contextfacts label ~/.cursor/mcp.json
 contextfacts label ./my-skill/   # an agent skill folder
