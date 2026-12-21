@@ -139,23 +139,932 @@ function analyze(){
   }catch(e){}
   makeLabel("your text", [{name:"pasted text",tokens:est(raw),allergens:allergens(raw.slice(0,4000))}]);
 }
-function sample(nTools, heavy){
-  const verbs=["search","create","update","delete","list","get","send","run"];
-  const nouns=["issues","files","messages","records","reports","users","pages","jobs"];
-  const tools=[];
-  for(let i=0;i<nTools;i++){
-    const name=verbs[i%verbs.length]+"_"+nouns[i%nouns.length]+"_"+i;
-    const props={}; const np=heavy?8:2;
-    for(let j=0;j<np;j++) props["param_"+j]={type:"string",description:"Parameter "+j+" for "+name+". Accepts a string value; see the API docs for allowed formats and examples."};
-    tools.push({name,description:"Perform the "+name.replaceAll("_"," ")+" operation with filters, pagination and sorting options.",inputSchema:{type:"object",properties:props,required:["param_0"]}});
-  }
-  document.getElementById("input").value=JSON.stringify({tools},null,2);
+const SAMPLE_HEAVY = {
+  "tools": [
+    {
+      "name": "search_issues",
+      "description": "Search issues in a repository with filters for state, labels, assignees and dates. Returns paginated results.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "param_0": {
+            "type": "string",
+            "description": "Parameter 0 for search_issues. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_1": {
+            "type": "string",
+            "description": "Parameter 1 for search_issues. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_2": {
+            "type": "string",
+            "description": "Parameter 2 for search_issues. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_3": {
+            "type": "string",
+            "description": "Parameter 3 for search_issues. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_4": {
+            "type": "string",
+            "description": "Parameter 4 for search_issues. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_5": {
+            "type": "string",
+            "description": "Parameter 5 for search_issues. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_6": {
+            "type": "string",
+            "description": "Parameter 6 for search_issues. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_7": {
+            "type": "string",
+            "description": "Parameter 7 for search_issues. Accepts a string value; see the API docs for allowed formats and examples."
+          }
+        },
+        "required": [
+          "param_0"
+        ]
+      }
+    },
+    {
+      "name": "create_issue",
+      "description": "Create a new issue with title, body, labels and assignees.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "param_0": {
+            "type": "string",
+            "description": "Parameter 0 for create_issue. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_1": {
+            "type": "string",
+            "description": "Parameter 1 for create_issue. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_2": {
+            "type": "string",
+            "description": "Parameter 2 for create_issue. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_3": {
+            "type": "string",
+            "description": "Parameter 3 for create_issue. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_4": {
+            "type": "string",
+            "description": "Parameter 4 for create_issue. Accepts a string value; see the API docs for allowed formats and examples."
+          }
+        },
+        "required": [
+          "param_0"
+        ]
+      }
+    },
+    {
+      "name": "update_issue",
+      "description": "Update an existing issue: title, body, state, labels, milestone.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "param_0": {
+            "type": "string",
+            "description": "Parameter 0 for update_issue. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_1": {
+            "type": "string",
+            "description": "Parameter 1 for update_issue. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_2": {
+            "type": "string",
+            "description": "Parameter 2 for update_issue. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_3": {
+            "type": "string",
+            "description": "Parameter 3 for update_issue. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_4": {
+            "type": "string",
+            "description": "Parameter 4 for update_issue. Accepts a string value; see the API docs for allowed formats and examples."
+          }
+        },
+        "required": [
+          "param_0"
+        ]
+      }
+    },
+    {
+      "name": "delete_issue_comment",
+      "description": "Delete a comment from an issue permanently.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "param_0": {
+            "type": "string",
+            "description": "Parameter 0 for delete_issue_comment. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_1": {
+            "type": "string",
+            "description": "Parameter 1 for delete_issue_comment. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_2": {
+            "type": "string",
+            "description": "Parameter 2 for delete_issue_comment. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_3": {
+            "type": "string",
+            "description": "Parameter 3 for delete_issue_comment. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_4": {
+            "type": "string",
+            "description": "Parameter 4 for delete_issue_comment. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_5": {
+            "type": "string",
+            "description": "Parameter 5 for delete_issue_comment. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_6": {
+            "type": "string",
+            "description": "Parameter 6 for delete_issue_comment. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_7": {
+            "type": "string",
+            "description": "Parameter 7 for delete_issue_comment. Accepts a string value; see the API docs for allowed formats and examples."
+          }
+        },
+        "required": [
+          "param_0"
+        ]
+      }
+    },
+    {
+      "name": "list_pull_requests",
+      "description": "List pull requests with filters for branch, author and review status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "param_0": {
+            "type": "string",
+            "description": "Parameter 0 for list_pull_requests. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_1": {
+            "type": "string",
+            "description": "Parameter 1 for list_pull_requests. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_2": {
+            "type": "string",
+            "description": "Parameter 2 for list_pull_requests. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_3": {
+            "type": "string",
+            "description": "Parameter 3 for list_pull_requests. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_4": {
+            "type": "string",
+            "description": "Parameter 4 for list_pull_requests. Accepts a string value; see the API docs for allowed formats and examples."
+          }
+        },
+        "required": [
+          "param_0"
+        ]
+      }
+    },
+    {
+      "name": "create_pull_request",
+      "description": "Create a pull request from a head branch to a base branch with reviewers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "param_0": {
+            "type": "string",
+            "description": "Parameter 0 for create_pull_request. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_1": {
+            "type": "string",
+            "description": "Parameter 1 for create_pull_request. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_2": {
+            "type": "string",
+            "description": "Parameter 2 for create_pull_request. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_3": {
+            "type": "string",
+            "description": "Parameter 3 for create_pull_request. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_4": {
+            "type": "string",
+            "description": "Parameter 4 for create_pull_request. Accepts a string value; see the API docs for allowed formats and examples."
+          }
+        },
+        "required": [
+          "param_0"
+        ]
+      }
+    },
+    {
+      "name": "merge_pull_request",
+      "description": "Merge a pull request using merge, squash or rebase strategy.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "param_0": {
+            "type": "string",
+            "description": "Parameter 0 for merge_pull_request. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_1": {
+            "type": "string",
+            "description": "Parameter 1 for merge_pull_request. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_2": {
+            "type": "string",
+            "description": "Parameter 2 for merge_pull_request. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_3": {
+            "type": "string",
+            "description": "Parameter 3 for merge_pull_request. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_4": {
+            "type": "string",
+            "description": "Parameter 4 for merge_pull_request. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_5": {
+            "type": "string",
+            "description": "Parameter 5 for merge_pull_request. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_6": {
+            "type": "string",
+            "description": "Parameter 6 for merge_pull_request. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_7": {
+            "type": "string",
+            "description": "Parameter 7 for merge_pull_request. Accepts a string value; see the API docs for allowed formats and examples."
+          }
+        },
+        "required": [
+          "param_0"
+        ]
+      }
+    },
+    {
+      "name": "get_file_contents",
+      "description": "Read a file from a repository at a given ref and return its contents.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "param_0": {
+            "type": "string",
+            "description": "Parameter 0 for get_file_contents. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_1": {
+            "type": "string",
+            "description": "Parameter 1 for get_file_contents. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_2": {
+            "type": "string",
+            "description": "Parameter 2 for get_file_contents. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_3": {
+            "type": "string",
+            "description": "Parameter 3 for get_file_contents. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_4": {
+            "type": "string",
+            "description": "Parameter 4 for get_file_contents. Accepts a string value; see the API docs for allowed formats and examples."
+          }
+        },
+        "required": [
+          "param_0"
+        ]
+      }
+    },
+    {
+      "name": "create_or_update_file",
+      "description": "Create or update a file in a repository with a commit message.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "param_0": {
+            "type": "string",
+            "description": "Parameter 0 for create_or_update_file. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_1": {
+            "type": "string",
+            "description": "Parameter 1 for create_or_update_file. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_2": {
+            "type": "string",
+            "description": "Parameter 2 for create_or_update_file. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_3": {
+            "type": "string",
+            "description": "Parameter 3 for create_or_update_file. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_4": {
+            "type": "string",
+            "description": "Parameter 4 for create_or_update_file. Accepts a string value; see the API docs for allowed formats and examples."
+          }
+        },
+        "required": [
+          "param_0"
+        ]
+      }
+    },
+    {
+      "name": "delete_file",
+      "description": "Delete a file from a repository.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "param_0": {
+            "type": "string",
+            "description": "Parameter 0 for delete_file. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_1": {
+            "type": "string",
+            "description": "Parameter 1 for delete_file. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_2": {
+            "type": "string",
+            "description": "Parameter 2 for delete_file. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_3": {
+            "type": "string",
+            "description": "Parameter 3 for delete_file. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_4": {
+            "type": "string",
+            "description": "Parameter 4 for delete_file. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_5": {
+            "type": "string",
+            "description": "Parameter 5 for delete_file. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_6": {
+            "type": "string",
+            "description": "Parameter 6 for delete_file. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_7": {
+            "type": "string",
+            "description": "Parameter 7 for delete_file. Accepts a string value; see the API docs for allowed formats and examples."
+          }
+        },
+        "required": [
+          "param_0"
+        ]
+      }
+    },
+    {
+      "name": "push_files",
+      "description": "Push multiple files in a single commit to a branch.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "param_0": {
+            "type": "string",
+            "description": "Parameter 0 for push_files. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_1": {
+            "type": "string",
+            "description": "Parameter 1 for push_files. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_2": {
+            "type": "string",
+            "description": "Parameter 2 for push_files. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_3": {
+            "type": "string",
+            "description": "Parameter 3 for push_files. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_4": {
+            "type": "string",
+            "description": "Parameter 4 for push_files. Accepts a string value; see the API docs for allowed formats and examples."
+          }
+        },
+        "required": [
+          "param_0"
+        ]
+      }
+    },
+    {
+      "name": "create_branch",
+      "description": "Create a new branch from an existing ref.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "param_0": {
+            "type": "string",
+            "description": "Parameter 0 for create_branch. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_1": {
+            "type": "string",
+            "description": "Parameter 1 for create_branch. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_2": {
+            "type": "string",
+            "description": "Parameter 2 for create_branch. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_3": {
+            "type": "string",
+            "description": "Parameter 3 for create_branch. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_4": {
+            "type": "string",
+            "description": "Parameter 4 for create_branch. Accepts a string value; see the API docs for allowed formats and examples."
+          }
+        },
+        "required": [
+          "param_0"
+        ]
+      }
+    },
+    {
+      "name": "list_commits",
+      "description": "List commits on a branch with author and date filters.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "param_0": {
+            "type": "string",
+            "description": "Parameter 0 for list_commits. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_1": {
+            "type": "string",
+            "description": "Parameter 1 for list_commits. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_2": {
+            "type": "string",
+            "description": "Parameter 2 for list_commits. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_3": {
+            "type": "string",
+            "description": "Parameter 3 for list_commits. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_4": {
+            "type": "string",
+            "description": "Parameter 4 for list_commits. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_5": {
+            "type": "string",
+            "description": "Parameter 5 for list_commits. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_6": {
+            "type": "string",
+            "description": "Parameter 6 for list_commits. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_7": {
+            "type": "string",
+            "description": "Parameter 7 for list_commits. Accepts a string value; see the API docs for allowed formats and examples."
+          }
+        },
+        "required": [
+          "param_0"
+        ]
+      }
+    },
+    {
+      "name": "search_code",
+      "description": "Search code across repositories using query syntax.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "param_0": {
+            "type": "string",
+            "description": "Parameter 0 for search_code. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_1": {
+            "type": "string",
+            "description": "Parameter 1 for search_code. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_2": {
+            "type": "string",
+            "description": "Parameter 2 for search_code. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_3": {
+            "type": "string",
+            "description": "Parameter 3 for search_code. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_4": {
+            "type": "string",
+            "description": "Parameter 4 for search_code. Accepts a string value; see the API docs for allowed formats and examples."
+          }
+        },
+        "required": [
+          "param_0"
+        ]
+      }
+    },
+    {
+      "name": "search_repositories",
+      "description": "Search repositories by name, language, stars and topics.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "param_0": {
+            "type": "string",
+            "description": "Parameter 0 for search_repositories. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_1": {
+            "type": "string",
+            "description": "Parameter 1 for search_repositories. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_2": {
+            "type": "string",
+            "description": "Parameter 2 for search_repositories. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_3": {
+            "type": "string",
+            "description": "Parameter 3 for search_repositories. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_4": {
+            "type": "string",
+            "description": "Parameter 4 for search_repositories. Accepts a string value; see the API docs for allowed formats and examples."
+          }
+        },
+        "required": [
+          "param_0"
+        ]
+      }
+    },
+    {
+      "name": "search_users",
+      "description": "Search users by username, location and follower count.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "param_0": {
+            "type": "string",
+            "description": "Parameter 0 for search_users. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_1": {
+            "type": "string",
+            "description": "Parameter 1 for search_users. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_2": {
+            "type": "string",
+            "description": "Parameter 2 for search_users. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_3": {
+            "type": "string",
+            "description": "Parameter 3 for search_users. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_4": {
+            "type": "string",
+            "description": "Parameter 4 for search_users. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_5": {
+            "type": "string",
+            "description": "Parameter 5 for search_users. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_6": {
+            "type": "string",
+            "description": "Parameter 6 for search_users. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_7": {
+            "type": "string",
+            "description": "Parameter 7 for search_users. Accepts a string value; see the API docs for allowed formats and examples."
+          }
+        },
+        "required": [
+          "param_0"
+        ]
+      }
+    },
+    {
+      "name": "get_me",
+      "description": "Get the authenticated user profile.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "param_0": {
+            "type": "string",
+            "description": "Parameter 0 for get_me. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_1": {
+            "type": "string",
+            "description": "Parameter 1 for get_me. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_2": {
+            "type": "string",
+            "description": "Parameter 2 for get_me. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_3": {
+            "type": "string",
+            "description": "Parameter 3 for get_me. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_4": {
+            "type": "string",
+            "description": "Parameter 4 for get_me. Accepts a string value; see the API docs for allowed formats and examples."
+          }
+        },
+        "required": [
+          "param_0"
+        ]
+      }
+    },
+    {
+      "name": "list_notifications",
+      "description": "List notifications for the authenticated user.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "param_0": {
+            "type": "string",
+            "description": "Parameter 0 for list_notifications. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_1": {
+            "type": "string",
+            "description": "Parameter 1 for list_notifications. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_2": {
+            "type": "string",
+            "description": "Parameter 2 for list_notifications. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_3": {
+            "type": "string",
+            "description": "Parameter 3 for list_notifications. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_4": {
+            "type": "string",
+            "description": "Parameter 4 for list_notifications. Accepts a string value; see the API docs for allowed formats and examples."
+          }
+        },
+        "required": [
+          "param_0"
+        ]
+      }
+    },
+    {
+      "name": "mark_notification_read",
+      "description": "Mark a notification thread as read.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "param_0": {
+            "type": "string",
+            "description": "Parameter 0 for mark_notification_read. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_1": {
+            "type": "string",
+            "description": "Parameter 1 for mark_notification_read. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_2": {
+            "type": "string",
+            "description": "Parameter 2 for mark_notification_read. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_3": {
+            "type": "string",
+            "description": "Parameter 3 for mark_notification_read. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_4": {
+            "type": "string",
+            "description": "Parameter 4 for mark_notification_read. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_5": {
+            "type": "string",
+            "description": "Parameter 5 for mark_notification_read. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_6": {
+            "type": "string",
+            "description": "Parameter 6 for mark_notification_read. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_7": {
+            "type": "string",
+            "description": "Parameter 7 for mark_notification_read. Accepts a string value; see the API docs for allowed formats and examples."
+          }
+        },
+        "required": [
+          "param_0"
+        ]
+      }
+    },
+    {
+      "name": "create_repository",
+      "description": "Create a new repository with visibility and template options.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "param_0": {
+            "type": "string",
+            "description": "Parameter 0 for create_repository. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_1": {
+            "type": "string",
+            "description": "Parameter 1 for create_repository. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_2": {
+            "type": "string",
+            "description": "Parameter 2 for create_repository. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_3": {
+            "type": "string",
+            "description": "Parameter 3 for create_repository. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_4": {
+            "type": "string",
+            "description": "Parameter 4 for create_repository. Accepts a string value; see the API docs for allowed formats and examples."
+          }
+        },
+        "required": [
+          "param_0"
+        ]
+      }
+    },
+    {
+      "name": "fork_repository",
+      "description": "Fork a repository into your account or an organization.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "param_0": {
+            "type": "string",
+            "description": "Parameter 0 for fork_repository. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_1": {
+            "type": "string",
+            "description": "Parameter 1 for fork_repository. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_2": {
+            "type": "string",
+            "description": "Parameter 2 for fork_repository. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_3": {
+            "type": "string",
+            "description": "Parameter 3 for fork_repository. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_4": {
+            "type": "string",
+            "description": "Parameter 4 for fork_repository. Accepts a string value; see the API docs for allowed formats and examples."
+          }
+        },
+        "required": [
+          "param_0"
+        ]
+      }
+    },
+    {
+      "name": "add_issue_comment",
+      "description": "Add a comment to an issue or pull request.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "param_0": {
+            "type": "string",
+            "description": "Parameter 0 for add_issue_comment. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_1": {
+            "type": "string",
+            "description": "Parameter 1 for add_issue_comment. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_2": {
+            "type": "string",
+            "description": "Parameter 2 for add_issue_comment. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_3": {
+            "type": "string",
+            "description": "Parameter 3 for add_issue_comment. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_4": {
+            "type": "string",
+            "description": "Parameter 4 for add_issue_comment. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_5": {
+            "type": "string",
+            "description": "Parameter 5 for add_issue_comment. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_6": {
+            "type": "string",
+            "description": "Parameter 6 for add_issue_comment. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_7": {
+            "type": "string",
+            "description": "Parameter 7 for add_issue_comment. Accepts a string value; see the API docs for allowed formats and examples."
+          }
+        },
+        "required": [
+          "param_0"
+        ]
+      }
+    },
+    {
+      "name": "request_reviewers",
+      "description": "Request reviewers on a pull request.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "param_0": {
+            "type": "string",
+            "description": "Parameter 0 for request_reviewers. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_1": {
+            "type": "string",
+            "description": "Parameter 1 for request_reviewers. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_2": {
+            "type": "string",
+            "description": "Parameter 2 for request_reviewers. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_3": {
+            "type": "string",
+            "description": "Parameter 3 for request_reviewers. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_4": {
+            "type": "string",
+            "description": "Parameter 4 for request_reviewers. Accepts a string value; see the API docs for allowed formats and examples."
+          }
+        },
+        "required": [
+          "param_0"
+        ]
+      }
+    },
+    {
+      "name": "run_workflow",
+      "description": "Trigger a GitHub Actions workflow dispatch event with inputs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "param_0": {
+            "type": "string",
+            "description": "Parameter 0 for run_workflow. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_1": {
+            "type": "string",
+            "description": "Parameter 1 for run_workflow. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_2": {
+            "type": "string",
+            "description": "Parameter 2 for run_workflow. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_3": {
+            "type": "string",
+            "description": "Parameter 3 for run_workflow. Accepts a string value; see the API docs for allowed formats and examples."
+          },
+          "param_4": {
+            "type": "string",
+            "description": "Parameter 4 for run_workflow. Accepts a string value; see the API docs for allowed formats and examples."
+          }
+        },
+        "required": [
+          "param_0"
+        ]
+      }
+    }
+  ]
+};
+const SAMPLE_LIGHT = {
+  "tools": [
+    {
+      "name": "get_time",
+      "description": "Get the current time in a timezone.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "timezone": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "timezone"
+        ]
+      }
+    },
+    {
+      "name": "convert_time",
+      "description": "Convert a time between two timezones.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "time": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "time",
+          "from",
+          "to"
+        ]
+      }
+    },
+    {
+      "name": "list_timezones",
+      "description": "List supported timezone names.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ]
+};
+function sample(heavy){
+  document.getElementById("input").value=JSON.stringify(heavy?SAMPLE_HEAVY:SAMPLE_LIGHT,null,2);
   analyze();
 }
 document.getElementById("make").onclick=analyze;
-document.getElementById("sample-heavy").onclick=()=>sample(24,true);
-document.getElementById("sample-light").onclick=()=>sample(3,false);
-sample(24,true);
+document.getElementById("sample-heavy").onclick=()=>sample(true);
+document.getElementById("sample-light").onclick=()=>sample(false);
+sample(true);
 </script>
 </body>
 </html>
